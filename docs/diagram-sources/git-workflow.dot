@@ -1,0 +1,14 @@
+digraph G {
+  graph [rankdir=LR, bgcolor=white, pad=0.4, nodesep=0.45, ranksep=0.6];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, penwidth=0.8, margin="0.2,0.1", fillcolor="#EEEDFE", color="#534AB7", fontcolor="#26215C"];
+  edge [color="#5F5E5A", fontname="DejaVu Sans", fontsize=9, fontcolor="#444441", arrowsize=0.7];
+  pull [label="1. Switch to develop\nFetch / Pull origin"];
+  br [label="2. New branch\nfeature/FR-04-note-upload"];
+  code [label="3. Code + test locally\nsmall commits"];
+  push [label="4. Push origin"];
+  pr [label="5. Pull Request\nbase: develop"];
+  rev [label="6. 1 teammate reviews\nfix comments"];
+  dev [label="7. Merge to develop", fillcolor="#E1F5EE", color="#0F6E56", fontcolor="#04342C"];
+  main [label="8. Sprint end:\ndevelop → main (leader)", fillcolor="#E1F5EE", color="#0F6E56", fontcolor="#04342C"];
+  pull -> br -> code -> push -> pr -> rev -> dev -> main;
+}

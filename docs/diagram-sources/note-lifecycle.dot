@@ -1,0 +1,19 @@
+digraph L {
+  graph [rankdir=LR, bgcolor=white, pad=0.4, nodesep=0.5, ranksep=0.8];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, penwidth=0.8, margin="0.2,0.1"];
+  edge [color="#5F5E5A", fontname="DejaVu Sans", fontsize=9, fontcolor="#444441", arrowsize=0.7];
+  up [label="Student / verified Faculty\nuploads note", fillcolor="#F1EFE8", color="#5F5E5A"];
+  p [label="PENDING\nnot visible to others", fillcolor="#EEEDFE", color="#534AB7", fontcolor="#26215C"];
+  a [label="APPROVED\nbrowse • search • download\nreview • bookmark • report", fillcolor="#E1F5EE", color="#0F6E56", fontcolor="#04342C"];
+  r [label="REJECTED\nremarks shown to uploader", fillcolor="#FCEBEB", color="#A32D2D", fontcolor="#501313"];
+  x [label="REMOVED\nhidden; record kept", fillcolor="#FCEBEB", color="#A32D2D", fontcolor="#501313"];
+  rep [label="User report\n(OPEN)", fillcolor="#FAEEDA", color="#854F0B", fontcolor="#412402"];
+  up -> p;
+  p -> a [label="Admin approves"];
+  p -> r [label="Admin rejects"];
+  r -> p [label="owner edits &\nresubmits", style=dashed];
+  a -> rep [label="user reports"];
+  rep -> x [label="Admin removes\n(report RESOLVED)"];
+  rep -> a [label="Admin dismisses", style=dashed];
+  a -> x [label="Admin / owner\nremoves", style=dashed];
+}

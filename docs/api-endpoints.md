@@ -1,48 +1,52 @@
-# NotesHub – REST API Endpoints
+# NotesHub – REST API Endpoints (from SRS v1.0)
 
-Base URL: `http://localhost:8080/api`
-Auth: `Authorization: Bearer <JWT>` for every endpoint except Public ones.
+Base URL: `/api` · JSON by default · upload = `multipart/form-data` · download = file stream
+Auth: `Authorization: Bearer <access token>` on every endpoint except Public ones.
 
-| Method | Endpoint | Access | Purpose | Sprint | Status |
-|--------|----------|--------|---------|--------|--------|
-| GET | `/health` | Public | API health check | 1 | ⏳ |
-| GET | `/departments` | Logged in | List departments | 1 | ⏳ |
-| GET | `/subjects?departmentId=` | Logged in | List subjects | 1 | ⏳ |
-| GET | `/subjects/{id}/topics` | Logged in | Topics of a subject | 1 | ⏳ |
-| POST | `/auth/register` | Public | Create student account | 1 | ⏳ |
-| POST | `/auth/login` | Public | Login, returns JWT | 1 | ⏳ |
-| POST/PUT/DELETE | `/admin/subjects`, `/admin/topics` | Admin | Manage categories | 1 | ⏳ |
-| POST | `/notes` | Student+ | Upload note (multipart) | 2 | ⏳ |
-| GET | `/notes/{id}` | Logged in | Note details | 2 | ⏳ |
-| GET | `/notes/{id}/download` | Logged in | Download (count +1) | 2 | ⏳ |
-| GET | `/notes/my` | Student+ | My uploads with status | 2 | ⏳ |
-| GET | `/reviews/pending` | Moderator | Review queue | 3 | ⏳ |
-| POST | `/reviews/{noteId}` | Moderator | Approve / reject with remarks | 3 | ⏳ |
-| POST | `/notes/{id}/ratings` | Student+ | Rate a note (1–5) | 3 | ⏳ |
-| GET/POST | `/notes/{id}/comments` | Logged in | List / add comments | 3 | ⏳ |
-| POST | `/notes/{id}/report` | Student+ | Report a note | 3 | ⏳ |
-| GET | `/notes?q=&subjectId=&topicId=&type=&sort=&page=&size=` | Logged in | Search, filter, paginate | 4 | ⏳ |
-| GET | `/admin/stats`, `/admin/users` | Admin | Dashboard, user management | 4 | ⏳ |
+| FR | Method | Endpoint | Access | Purpose | Owner | Status |
+|----|--------|----------|--------|---------|-------|--------|
+| FR-01 | POST | `/auth/register` | Public | Register student/faculty | Hashir | ⏳ |
+| FR-02 | POST | `/auth/login` | Public | Login, returns JWT | Hashir | ⏳ |
+| FR-02 | POST | `/auth/refresh` | Public (refresh token) | New access token (optional) | Hashir | ⏳ |
+| FR-02 | POST | `/auth/logout` | Logged in | Logout / revoke refresh token | Hashir | ⏳ |
+| FR-03 | GET / PUT | `/users/me` | Logged in | View / update own profile | Hashir | ⏳ |
+| FR-03 | PUT | `/users/me/password` | Logged in | Change password | Hashir | ⏳ |
+| FR-03 | GET | `/users/me/notes` | Logged in | My uploads (all statuses) | Sami | ⏳ |
+| FR-12 | GET | `/colleges`, `/departments`, `/subjects?departmentId=&semester=` | Public | Dropdown / filter data | Abutalha | ⏳ |
+| FR-04 | POST | `/notes` | Student, verified Faculty | Upload note | Sami | ⏳ |
+| FR-04 | PUT | `/notes/{id}` | Owner | Update own note | Sami | ⏳ |
+| FR-04 | DELETE | `/notes/{id}` | Owner / Admin | Delete own note | Sami | ⏳ |
+| FR-05/06 | GET | `/notes?q=&collegeId=&departmentId=&subjectId=&semester=&academicYear=&tag=&page=&size=&sort=` | Logged in | Browse + search + filter + paging | Abutalha | ⏳ |
+| FR-05 | GET | `/notes/{id}` | Logged in | Note details | Abutalha | ⏳ |
+| FR-07 | GET | `/notes/{id}/download` | Logged in | Download approved note | Sami | ⏳ |
+| FR-13 | GET | `/users/me/downloads` | Logged in | My download history | Sami | ⏳ |
+| FR-08 | GET | `/notes/{id}/reviews` | Logged in | List reviews | Abutalha | ⏳ |
+| FR-08 | POST / PUT / DELETE | `/notes/{id}/reviews/me` | Logged in | Create / update / delete my review | Abutalha | ⏳ |
+| FR-09 | POST / DELETE | `/notes/{id}/bookmark` | Logged in | Add / remove bookmark | Abutalha | ⏳ |
+| FR-09 | GET | `/users/me/bookmarks` | Logged in | My bookmarks | Abutalha | ⏳ |
+| FR-10 | POST | `/notes/{id}/reports` | Logged in | Report a note | Abutalha | ⏳ |
+| FR-11 | GET | `/admin/notes?status=PENDING` | Admin | Moderation queue | Hashir | ⏳ |
+| FR-11 | POST | `/admin/notes/{id}/approve` · `/reject` · `/remove` | Admin | Moderation decision (with remarks) | Hashir | ⏳ |
+| FR-11 | GET | `/admin/reports?status=OPEN` | Admin | Reports list | Hashir | ⏳ |
+| FR-11 | POST | `/admin/reports/{id}/resolve` · `/dismiss` | Admin | Process report | Hashir | ⏳ |
+| FR-11 | GET / PUT | `/admin/users`, `/admin/users/{id}/status` | Admin | Manage users (block/unblock) | Hashir | ⏳ |
+| FR-11 | POST | `/admin/users/{id}/verify-faculty` | Admin | Verify faculty | Hashir | ⏳ |
+| FR-12 | POST / PUT / DELETE | `/admin/colleges`, `/admin/departments`, `/admin/subjects` | Admin | Manage reference data | Abutalha | ⏳ |
+| FR-13 | GET | `/admin/stats` | Admin | Platform statistics | Sami | ⏳ |
 
-## Response format
+Update **Status** to ✅ when the endpoint is merged into `develop`.
+
+## Response formats
 ```json
+// success
 { "success": true, "data": { }, "message": "Note uploaded" }
-{ "success": false, "error": "VALIDATION_FAILED", "message": "title: must not be blank" }
+
+// paged list
+{ "content": [ ], "page": 0, "size": 12, "totalElements": 87, "totalPages": 8 }
+
+// error
+{ "success": false, "error": "VALIDATION_FAILED", "message": "rating: must be between 1 and 5", "timestamp": "..." }
 ```
 
-## Sample: login (Sprint 1)
-Request
-```json
-POST /api/auth/login
-{ "email": "student@college.edu", "password": "secret123" }
-```
-Response
-```json
-{
-  "success": true,
-  "data": {
-    "token": "eyJhbGciOiJIUzI1NiJ9...",
-    "user": { "id": 1, "name": "Asha", "email": "student@college.edu", "role": "STUDENT" }
-  }
-}
-```
+## HTTP status codes
+`200` OK · `201` Created · `400` Validation error · `401` Missing/invalid/expired token · `403` Not allowed (role/ownership) · `404` Not found · `409` Duplicate (email, review, bookmark) · `413` File too large · `415` File type not allowed
