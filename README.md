@@ -48,8 +48,8 @@ noteshub/
 |--------|------|----------------|
 | Mohd Hashir | Group Leader · Backend | Auth, JWT, users & profile, admin & moderation APIs (FR-01, 02, 03, 11) |
 | Sami Hussain | Backend | Notes upload/update/delete, private file storage, download & history (FR-04, 07, 13) |
-| Md Abutalha | Backend | Reference data, browse/search/filter, reviews, bookmarks, reports (FR-05, 06, 08, 09, 10, 12) |
-| Mohammad Shahbaz | Frontend Lead | Layout, auth pages, notes listing/search, note details (reviews, bookmark, report) |
+| Mohammad Shahbaz | Backend | Reference data, browse/search/filter, reviews, bookmarks, reports (FR-05, 06, 08, 09, 10, 12) |
+| Md Abutalha| Frontend Lead | Layout, auth pages, notes listing/search, note details (reviews, bookmark, report) |
 | Mohammad Aateef Khan | Frontend · QA | Upload & My Uploads, profile, bookmarks, download history, admin dashboard, Postman tests |
 
 ## Project Status
